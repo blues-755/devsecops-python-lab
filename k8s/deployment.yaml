@@ -27,8 +27,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: python-web-app:v1
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/blues-755/devsecops-python-lab:1.0.0@sha256:19dc7758790f0787ab8f1ffb220bcdf22ff0ff0e76d87ec808d1dcb41eba098b
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           securityContext:
