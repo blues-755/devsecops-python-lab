@@ -1,7 +1,13 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devsecops-lab
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: python-web-app
+  namespace: devsecops-lab
   labels:
     app: python-web-app
 spec:
@@ -16,7 +22,7 @@ spec:
     spec:
       securityContext:
         runAsNonRoot: true
-        runAsUser: 1000
+        runAsUser: 10000
         seccompProfile:
           type: RuntimeDefault
       containers:
@@ -47,17 +53,24 @@ spec:
           volumeMounts:
             - mountPath: /tmp
               name: tmp-dir
+          readinessProbe:
+            httpGet:
+              port: 8080
+              path: /healthz
+            initialDelaySeconds: 10
 
       volumes:
         - name: tmp-dir
           emptyDir:
             {}
+      automountServiceAccountToken: false
 
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: python-web-service
+  namespace: devsecops-lab
 spec:
   selector:
     app: python-web-app
