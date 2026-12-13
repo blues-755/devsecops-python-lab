@@ -15,6 +15,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app/ .
 RUN chown -R appuser:appgroup /app
 
+RUN apt-get update \
+  && apt-get upgrade -y --no-install-recommends \
+  && rm -rf /var/lib/apt/lists/*
+
 USER appuser
 
 EXPOSE 8080
