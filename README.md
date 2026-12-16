@@ -1,3 +1,7 @@
+[![AWS Security](https://img.shields.io/badge/AWS-Security%20Specialty-orange.svg)](https://aws.amazon.com/certification/certified-security-specialty/)
+[![Terraform](https://img.shields.io/badge/IaC-Terraform-blue.svg)](https://www.terraform.io/)
+[![Python](https://img.shields.io/badge/Serverless-Python%203.11-green.svg)](https://www.python.org/)
+
 ## Overview
 
 This project packages a Python application on top of the slim Python 3.12 container image and validates every build automatically using GitHub Actions and Trivy before advancing toward deployment. Instead of treating container security and release readiness as an afterthought, the pipeline enforces vulnerability checks directly during image creation.
